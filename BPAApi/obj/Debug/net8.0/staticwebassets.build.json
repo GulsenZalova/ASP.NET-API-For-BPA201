@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "VtGKSmLCEAPcW2kLImXwftrvJYgDyKfDoY+TicBewWg=",
+  "Source": "BPAApi",
+  "BasePath": "_content/BPAApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

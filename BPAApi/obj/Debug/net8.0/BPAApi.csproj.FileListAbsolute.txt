@@ -135,3 +135,4 @@
 /Users/gulshanzalova/Desktop/Api/BPAApi/obj/Debug/net8.0/BPAApi.pdb
 /Users/gulshanzalova/Desktop/Api/BPAApi/obj/Debug/net8.0/BPAApi.genruntimeconfig.cache
 /Users/gulshanzalova/Desktop/Api/BPAApi/obj/Debug/net8.0/ref/BPAApi.dll
+/Users/gulshanzalova/Desktop/Api/BPAApi/obj/Debug/net8.0/BPAApi.sourcelink.json

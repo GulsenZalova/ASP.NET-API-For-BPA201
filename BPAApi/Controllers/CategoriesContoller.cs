@@ -1,5 +1,4 @@
-using BPAApi.DAl;
-using BPAApi.Entity;
+using BPAApi.Repositories;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
@@ -17,18 +16,18 @@ namespace BPAApi.Controllers
     {
         // get post delete update(put/patch) 
 
-        public readonly AppDbContext _context;
+        public readonly IRepository _repository;
 
-        public CategoriesController(AppDbContext context)
+        public CategoriesController(IRepository repository)
         {
-            _context = context;
+            _repository=repository;
         }
 
 
         [HttpGet]
         public async Task<IActionResult> Get()
         {
-            var categories = await _context.Categories.ToListAsync();
+            var categories = await _repository.GetAll(orderExpression:c=>c.Name,isDescending:true).ToListAsync();
         
             return StatusCode(StatusCodes.Status200OK, categories);
         }
@@ -42,7 +41,7 @@ namespace BPAApi.Controllers
                 return BadRequest();
             }
 
-            var category = await _context.Categories.FirstOrDefaultAsync(c=>c.Id==id);
+            var category = await _repository.GetById(id);
             if (category == null)
             {
                 return NotFound();
@@ -52,11 +51,16 @@ namespace BPAApi.Controllers
         }   
 
         [HttpPost]
-        public async Task<IActionResult> Create(Category category)
+        public async Task<IActionResult> Create([FromForm] CreateCategoryDTO createCategoryDTO)
         {
-            await _context.Categories.AddAsync(category);
-            await _context.SaveChangesAsync();  
 
+            Category category= new Category
+            {
+                Name=createCategoryDTO.Name,
+            };
+          await  _repository.AddSync(category);
+          await  _repository.SaveChangeAsync();
+ 
             return StatusCode(StatusCodes.Status201Created, category);
         }
 
@@ -68,14 +72,14 @@ namespace BPAApi.Controllers
                 return BadRequest();
             }
 
-            var category = await _context.Categories.FirstOrDefaultAsync(c=>c.Id==id);
+            var category =await _repository.GetById(id);
             if (category == null)
             {
                 return NotFound();
             } 
 
-            _context.Categories.Remove(category);
-            await _context.SaveChangesAsync();
+            _repository.Delete(category);   
+            await _repository.SaveChangeAsync();
             return NoContent();
         }
          
@@ -87,7 +91,7 @@ namespace BPAApi.Controllers
                 return BadRequest();
             }
 
-            var category = await _context.Categories.FirstOrDefaultAsync(c=>c.Id==id);
+            var category = await _repository.GetById(id);
             if (category == null)
             {
                 return NotFound();
@@ -95,9 +99,23 @@ namespace BPAApi.Controllers
 
             category.Name = name;
 
-            await _context.SaveChangesAsync();
+            await _repository.SaveChangeAsync();
             return NoContent();
         }
 
     }
 }
+
+
+
+
+// Controller => request, response, DTO və return DTO
+// IService => DTO validation,entity creating, entity to DTO
+// IRepository=> DB access
+
+
+
+// IEnumarable
+// IQueryable
+// ICollection
+// IList

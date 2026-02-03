@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BPAApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b2496468dc7af5d6a1c784353fc77425e7a0ffbf")]
 [assembly: System.Reflection.AssemblyProductAttribute("BPAApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BPAApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
